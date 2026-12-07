@@ -35,7 +35,7 @@ export class JSON10 {
       include?: string[];
       breadthWalk?: boolean;
     },
-  ) {
+  ): typeof json {
     // console.log('BETTER SRUGUB', json)
     const result = _.isArray(json) ? [] : {};
 
@@ -54,7 +54,13 @@ export class JSON10 {
           _.set(result, lodashPath, _.cloneDeep(value));
         }
       },
-      { include, exclude, breadthWalk, checkCircural: true },
+      {
+        include,
+        exclude,
+        breadthWalk,
+        checkCircural: true,
+        walkGetters: false,
+      },
     );
 
     if (_.isFunction(onCircs)) {
